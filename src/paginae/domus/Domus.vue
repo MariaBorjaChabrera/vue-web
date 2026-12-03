@@ -17,21 +17,20 @@ import { useRouter } from 'vue-router';
 
 const dialogApertaEst = ref<boolean>(false)
 const quaestio = ref<string>("")
-const textusItinerans = ref<string>("")
 
 const router = useRouter()
 
-const cumKeyPressumEnter = (eventus: KeyboardEvent) => {
-  if (eventus.key !== 'Enter') return
-
-  if (textusItinerans.value.trim().length > 0 && textusItinerans.value.trim().endsWith('?')) {
+const cumKeyPressumEnter = () => {
+  const pregunta = quaestio.value.trim()
+  if (pregunta.length > 0) {
     dialogApertaEst.value = false
     router.push({
       path: '/indecision',
-      state: { quaestio: textusItinerans.value.trim() }
+      query: { quaestio: pregunta }
     })
   }
 }
+
 
 const favoritosStore = useFavoritosStore()
 const { totalFavoritos } = storeToRefs(favoritosStore)
@@ -63,7 +62,9 @@ const { totalFavoritos } = storeToRefs(favoritosStore)
           </RouterLink>     
           </Button>
           -->
-
+            <Button variant="domus" class="mr-2"> 
+              <RouterLink to="/canvas">Canvas</RouterLink>     
+            </Button>
             <Dialog
               :open="dialogApertaEst"
               @update:open="dialogApertaEst = $event"
@@ -81,14 +82,13 @@ const { totalFavoritos } = storeToRefs(favoritosStore)
                     </DialogDescription>
                   </DialogHeader>
 
-                  <div class="mt-4">
+                  <form class="mt-4" @submit.prevent="cumKeyPressumEnter">
                     <Input 
                       class="placeholder:text-domus-navy text-white" 
                       placeholder="Escribe tu pregunta..." 
                       v-model="quaestio"
-                      @keydown="cumKeyPressumEnter"
                       />
-                  </div>
+                  </form>
                 </DialogContent>
             </Dialog>
 

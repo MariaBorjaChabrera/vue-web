@@ -2,6 +2,7 @@ import { createRouter, createWebHashHistory } from "vue-router";
 import Domus from "../paginae/domus/Domus.vue";
 import Batman from "../paginae/batman/Batman.vue";
 import Primus from "../paginae/simpsons/Primus.vue";
+import Canvas from "../paginae/canvas/Canvas.vue";
 import Responsum from "../paginae/responsum/Responsum.vue";
 import  Layout  from "@/paginae/simpsons/Layout.vue";
 import Circa from "@/paginae/simpsons/Circa.vue";
@@ -15,6 +16,11 @@ export const router = createRouter({
             path: "/",
             name: "home",
             component: Domus
+        },
+        {
+            path: "/canvas",
+            name: "canvas",
+            component: Canvas
         },
           {
             path: "/batman",
